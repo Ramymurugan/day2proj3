@@ -1,6 +1,5 @@
 package com.day2.model;
 
-
 public class AdminStaff extends Staff {
 
     private double baseSalary;
@@ -15,6 +14,15 @@ public class AdminStaff extends Staff {
 
         super(staffId, name);
 
+        if (baseSalary < 0) {
+            throw new IllegalArgumentException("Base salary cannot be negative.");
+        }
+        if (overtimeHours < 0) {
+            throw new IllegalArgumentException("Overtime hours cannot be negative.");
+        }
+        if (hourlyRate < 0) {
+            throw new IllegalArgumentException("Hourly rate cannot be negative.");
+        }
         this.baseSalary = baseSalary;
         this.overtimeHours = overtimeHours;
         this.hourlyRate = hourlyRate;
@@ -26,14 +34,13 @@ public class AdminStaff extends Staff {
     }
 
     @Override
-    public void displayDetails() {
-
-        System.out.println("\n----- Admin Staff Details -----");
-        System.out.println("ID : " + staffId);
-        System.out.println("Name : " + name);
-        System.out.println("Base Salary : " + baseSalary);
-        System.out.println("Overtime Hours : " + overtimeHours);
-        System.out.println("Hourly Rate : " + hourlyRate);
-        System.out.println("Salary : " + calculateSalary());
+    public String toString() {
+        return "\n----- Admin Staff Details -----" +
+                "\nID : " + staffId +
+                "\nName : " + name +
+                "\nBase Salary : " + baseSalary +
+                "\nOvertime Hours : " + overtimeHours +
+                "\nHourly Rate : " + hourlyRate +
+                "\nSalary : " + calculateSalary();
     }
 }

@@ -2,38 +2,28 @@ package com.day2.service;
 
 import com.day2.model.Staff;
 import java.util.ArrayList;
+import java.util.List;
 
 public class StaffService {
 
-    private ArrayList<Staff> staffList = new ArrayList<>();
+    private final List<Staff> staffList = new ArrayList<>();
 
     public void addStaff(Staff staff) {
-
         staffList.add(staff);
-
-        System.out.println(staff.getName() + " Added Successfully!");
     }
 
-    public void displayAllStaff() {
-
-        System.out.println("\n===== STAFF DETAILS =====");
-
-        for (Staff staff : staffList) {
-            staff.displayDetails();
-        }
+    public List<Staff> getStaffList() {
+        // Return a new list to prevent external modification of the internal list
+        return new ArrayList<>(staffList);
     }
 
-    public void calculateTotalSalaryPayout() {
+    public double getTotalSalaryPayout() {
 
-        double total = 0;
+        double totalSalary = 0;
 
         for (Staff staff : staffList) {
-            total += staff.calculateSalary();
+            totalSalary += staff.calculateSalary();
         }
-
-        System.out.println("\n===== TOTAL SALARY PAYOUT =====");
-        System.out.println("Total Salary : " + total);
+        return totalSalary;
     }
 }
-
-

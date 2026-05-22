@@ -13,6 +13,10 @@ public class Principal extends Teacher {
 
         super(staffId, name, subject, baseSalary, incentive);
 
+        if (allowance < 0) {
+            throw new IllegalArgumentException("Allowance cannot be negative.");
+        }
+
         this.allowance = allowance;
     }
 
@@ -22,13 +26,12 @@ public class Principal extends Teacher {
     }
 
     @Override
-    public void displayDetails() {
-
-        System.out.println("\n----- Principal Details -----");
-        System.out.println("ID : " + staffId);
-        System.out.println("Name : " + name);
-        System.out.println("Subject : " + subject);
-        System.out.println("Allowance : " + allowance);
-        System.out.println("Salary : " + calculateSalary());
+    public String toString() {
+        return "\n----- Principal Details -----" +
+                "\nID : " + staffId +
+                "\nName : " + name +
+                "\nSubject : " + subject +
+                "\nAllowance : " + allowance +
+                "\nSalary : " + calculateSalary();
     }
 }

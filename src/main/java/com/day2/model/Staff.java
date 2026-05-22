@@ -10,12 +10,13 @@ public abstract class Staff {
         this.name = name;
     }
 
+  
     public abstract double calculateSalary();
 
-    public abstract void displayDetails();
+    @Override
+    public abstract String toString();
 
     public String getName() {
         return name;
     }
 }
-

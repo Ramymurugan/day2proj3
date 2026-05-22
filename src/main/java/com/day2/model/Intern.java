@@ -10,6 +10,9 @@ public class Intern extends Staff {
 
         super(staffId, name);
 
+        if (stipend < 0) {
+            throw new IllegalArgumentException("Stipend cannot be negative.");
+        }
         this.stipend = stipend;
     }
 
@@ -19,13 +22,12 @@ public class Intern extends Staff {
     }
 
     @Override
-    public void displayDetails() {
-
-        System.out.println("\n----- Intern Details -----");
-        System.out.println("ID : " + staffId);
-        System.out.println("Name : " + name);
-        System.out.println("Stipend : " + stipend);
-        System.out.println("Tax : 0");
-        System.out.println("Salary : " + calculateSalary());
+    public String toString() {
+        return "\n----- Intern Details -----" +
+                "\nID : " + staffId +
+                "\nName : " + name +
+                "\nStipend : " + stipend +
+                "\nTax : 0" +
+                "\nSalary : " + calculateSalary();
     }
 }
